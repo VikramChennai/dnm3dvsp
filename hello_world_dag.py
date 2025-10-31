@@ -18,19 +18,20 @@ default_args = {
 dag = DAG(
     'hello_world_dag',
     default_args=default_args,
-    description='A simple Hello World DAG',
+    description='A simple Hello World DAG - Feature Branch Version',
     schedule='0 0 * * *',  # Daily at midnight
     start_date=datetime(2024, 1, 1),
     catchup=False,
-    tags=['example'],
+    tags=['example', 'hello-world'],
 )
 
 # Function to print hello world
 def print_hello_world():
     """Function to print Hello World to the logs"""
-    logging.info("Hello World")
-    print("Hello World")
-    return "Hello World"
+    message = "Hello World from Airflow DAG!"
+    logging.info(message)
+    print(message)
+    return message
 
 # Create the task
 print_hello = PythonOperator(
@@ -41,4 +42,3 @@ print_hello = PythonOperator(
 
 # Set task dependencies (in this case, there's only one task)
 print_hello
-
